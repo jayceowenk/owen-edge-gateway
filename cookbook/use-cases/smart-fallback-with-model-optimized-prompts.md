@@ -83,21 +83,15 @@ To create a prompt template:
 2. Navigate to **Prompts**
    1. Click **Create** to open prompt creation page
 
-The following page should open:
-
-![alt text](./images/smart-fallback-with-model-optimized-prompts/1-smart-fallback-with-model-optimized-prompts.png)
-
 I am using Anthopic’s `claude-3-opus-20240229` model to instruct it to generate sub-tasks for an user’s goal. You can declare an variable using moustache syntax to substitute an value when prompt is triggered. For example, `{{goal}}` is substituted with “I want to earn six packs in six months” in the playground.
 
 Now, create another prompt template that can act as a fallback.
-
-![alt text](./images/smart-fallback-with-model-optimized-prompts/2-smart-fallback-with-model-optimized-prompts.png)
 
 You can create the same prompt this time but use a different model, such as `gpt-4`. You have created two prompt templates by now. You must have noticed each prompt has a slightly different `system` message based on the model. After experimenting with each model, the above prompt was best suited for suggesting actionable steps to reach the goal.
 
 The models on this page require you to save OpenAI and Anthropic API keys to the Portkey Vault. For more information about Portkey Vault, [read more on Virtual Keys](https://portkey.ai/docs/product/ai-gateway-streamline-llm-integrations/virtual-keys#creating-virtual-keys).
 
-For further exploration, [Try learning about OpenAI SDK to work with Prompt Templates](../ai-gateway/).
+For further exploration, [Try learning about OpenAI SDK to work with Prompt Templates](./use-openai-sdk-with-portkey-prompt-templates.md).
 
 ## Fallback Configs using Prompt Templates
 
@@ -144,7 +138,7 @@ const portkey = new Portkey({
 
 With this step done, moving forward the methods on `portkey` will have the context of above gateway configs for every request sent through portkey.
 
-Read more about different [ways to work with Gateway Configs](../product/101-portkey-gateway-configs.md).
+Read more about different [ways to work with Gateway Configs](../getting-started/writing-your-first-gateway-config.md).
 
 ## Trigger Prompt Completions to Activate Smart Fallbacks
 
@@ -168,10 +162,6 @@ See the [reference](https://portkey.ai/docs/api-reference/prompts/prompt-complet
 ## View Fallback status in the Logs
 
 Portkey provides the **Logs** to inspect and monitor all the requests seamlessly. It provides valuable information about each request from date/time, model, request, response, etc.
-
-Here is a screenshot of a log:
-
-![alt text](./images/smart-fallback-with-model-optimized-prompts/3-smart-fallback-with-model-optimized-prompts.png)
 
 [Refer to the Logs documentation](https://portkey.ai/docs/product/observability-modern-monitoring-for-llms/logs).
 

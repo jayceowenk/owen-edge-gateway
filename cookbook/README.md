@@ -31,8 +31,8 @@ View the [official docs](https://portkey.ai/docs)
 
 ## providers
 * [OpenAI](./providers/openai.ipynb)
-* [Anthropic](./providers/anthropic.md)
-* [Mistral](./providers/mistral.md)
+* [Anthropic](./providers/anthropic.ipynb)
+* [Mistral](./providers/mistral.ipynb)
 * [Vercel AI](./integrations/vercel-ai.md)
 * [Groq](./providers/groq.ipynb)
 * [Mistral](./providers/mistral.ipynb)
@@ -44,7 +44,6 @@ View the [full list of providers here](https://portkey.ai/docs/welcome/integrati
 
 ## integrations
 * [Langchain](./integrations/langchain.ipynb)
-* [Llama Index](./integrations/llama-index.ipynb)
 * [Instructor](./integrations/Instructor_with_Portkey.ipynb)
 * [Phidata](./integrations/Phidata_with_Portkey.ipynb)
 

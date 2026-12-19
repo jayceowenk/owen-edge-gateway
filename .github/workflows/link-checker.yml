@@ -3,49 +3,46 @@ name: Check Markdown links
 on:
   push:
     paths:
-      - '**/*.md' # Only run when markdown files change
+      - '**/*.md'
+      - '.github/workflows/link-checker.yml'
   pull_request:
-    branches:
-      - main
+    branches: [main]
   schedule:
-    - cron: '0 0 * * 0' # Run weekly on Sundays
-  workflow_dispatch: # Allows manual triggering
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   linkChecker:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v3
-
-      - name: Link Checker
-        uses: lycheeverse/lychee-action@v1.8.0
+      - uses: actions/checkout@v6
         with:
-          args: --verbose --no-progress './**/*.md'
+          persist-credentials: false
+
+      - name: Check repository links and images in every Markdown file
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress './**/*.md' './.github/**/*.md'
           fail: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Create Issue If Failed
-        if: failure()
-        uses: actions/github-script@v6
+      - name: Check external references in Owen documentation
+        uses: lycheeverse/lychee-action@v2
         with:
-          script: |
-            const title = '🔗 Broken links found in documentation';
-            const body = 'The link checker found broken links in the documentation. Please check the [workflow run](${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}) for details.';
+          args: --no-progress --max-retries 2 README.md ARCHITECTURE.md FORK_DECISIONS.md VERIFICATION.md
+          fail: true
 
-            const existingIssues = await github.rest.issues.listForRepo({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              labels: 'documentation,broken-links',
-            });
+      - name: Audit external links in inherited Portkey documents
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress './cookbook/**/*.md' './docs/**/*.md' './.github/**/*.md' CLAUDE.md
+          output: legacy-links.md
+          fail: false
 
-            const issueExists = existingIssues.data.some(issue => issue.title === title);
-            if (!issueExists) {
-              await github.rest.issues.create({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                title: title,
-                body: body,
-                labels: ['documentation', 'broken-links']
-              });
-            }
+      - name: Include inherited link findings in the run summary
+        if: always() && hashFiles('legacy-links.md') != ''
+        run: cat legacy-links.md >> "$GITHUB_STEP_SUMMARY"

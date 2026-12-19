@@ -7,9 +7,9 @@
 
 # AIゲートウェイ
 #### 1つの高速でフレンドリーなAPIで200以上のLLMに確実にルーティング
-<img src="docs/images/demo.gif" width="650" alt="Gateway Demo"><br>
+<img src="../docs/images/demo.gif" width="650" alt="Gateway Demo"><br>
 
-[![License](https://img.shields.io/github/license/Ileriayo/markdown-badges)](./LICENSE)
+[![License](https://img.shields.io/github/license/Ileriayo/markdown-badges)](../LICENSE)
 [![Discord](https://img.shields.io/discord/1143393887742861333)](https://portkey.ai/community)
 [![Twitter](https://img.shields.io/twitter/url/https/twitter/follow/portkeyai?style=social&label=Follow%20%40PortkeyAI)](https://twitter.com/portkeyai)
 [![npm version](https://badge.fury.io/js/%40portkey-ai%2Fgateway.svg)](https://www.npmjs.com/package/@portkey-ai/gateway)
@@ -59,7 +59,7 @@ AIゲートウェイを使用するには、**ホストされたAPI**を使用�
 ```bash
 npx @portkey-ai/gateway
 ```
-<sup>あなたのAIゲートウェイはhttp://localhost:8787で実行されています 🚀</sup>
+<sup>あなたのAIゲートウェイは<code>http://localhost:8787</code> で実行されています 🚀</sup>
 <br>
 
 ### 👉 エンタープライズバージョンのセルフホスト
@@ -73,7 +73,7 @@ AIゲートウェイのエンタープライズバージョンは、**組織管�
 
 ## AIゲートウェイを通じたリクエストの作成
 
-### <img src="docs/images/openai.png" height=15 /> OpenAI API & SDKと互換性あり
+### <img src="../docs/images/openai.png" height=15 /> OpenAI API & SDKと互換性あり
 
 AIゲートウェイはOpenAI API & SDKと互換性があり、200以上のLLMに信頼性のある呼び出しを拡張します。ゲートウェイを通じてOpenAIを使用するには、**クライアントを更新**してゲートウェイのURLとヘッダーを含め、通常通りリクエストを行います。AIゲートウェイは、OpenAI形式で書かれたリクエストを指定されたプロバイダーが期待するシグネチャに変換できます。[例を表示](https://docs.portkey.ai/docs/guides/getting-started/getting-started-with-ai-gateway)
 <br><br>
@@ -118,7 +118,7 @@ AIゲートウェイは、すべての他のプロバイダーとモデルに対
 ### トレンドのクックブック
 - [Nvidia NIM](/cookbook/providers/nvidia.ipynb)のモデルをAIゲートウェイで使用する
 - [CrewAIエージェント](/cookbook/monitoring-agents/CrewAI_with_Telemetry.ipynb)をPortkeyで監視する
-- AIゲートウェイで[トップ10のLMSYSモデルを比較する](./use-cases/LMSYS%20Series/comparing-top10-LMSYS-models-with-Portkey.ipynb)
+- AIゲートウェイで[トップ10のLMSYSモデルを比較する](../cookbook/use-cases/LMSYS%20Series/comparing-top10-LMSYS-models-with-Portkey.ipynb)
 
 ### 最新のクックブック
 * [Nemotronを使用して合成データセットを作成する](/cookbook/use-cases/Nemotron_GPT_Finetuning_Portkey.ipynb)
@@ -135,12 +135,12 @@ AIゲートウェイは、すべての他のプロバイダーとモデルに対
 
 |                                                                                                                            | プロバイダー                                                                                      | サポート | ストリーム |
 | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------- | ------ |
-| <img src="docs/images/openai.png" width=35 />                                                                              | [OpenAI](https://portkey.ai/docs/welcome/integration-guides/openai)                           | ✅       | ✅      |
-| <img src="docs/images/azure.png" width=35>                                                                                 | [Azure OpenAI](https://portkey.ai/docs/welcome/integration-guides/azure-openai)               | ✅       | ✅      |
-| <img src="docs/images/anyscale.png" width=35>                                                                              | [Anyscale](https://portkey.ai/docs/welcome/integration-guides/anyscale-llama2-mistral-zephyr) | ✅       | ✅      |
+| <img src="../docs/images/openai.png" width=35 />                                                                              | [OpenAI](https://portkey.ai/docs/welcome/integration-guides/openai)                           | ✅       | ✅      |
+| <img src="../docs/images/azure.png" width=35>                                                                                 | [Azure OpenAI](https://portkey.ai/docs/welcome/integration-guides/azure-openai)               | ✅       | ✅      |
+| <img src="../docs/images/anyscale.png" width=35>                                                                              | [Anyscale](https://portkey.ai/docs/welcome/integration-guides/anyscale-llama2-mistral-zephyr) | ✅       | ✅      |
 | <img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Google-favicon-2015.png" width=35>                           | [Google Gemini & Palm](https://portkey.ai/docs/welcome/integration-guides/gemini)             | ✅       | ✅      |
-| <img src="docs/images/anthropic.png" width=35>                                                                             | [Anthropic](https://portkey.ai/docs/welcome/integration-guides/anthropic)                     | ✅       | ✅      |
-| <img src="docs/images/cohere.png" width=35>                                                                                | [Cohere](https://portkey.ai/docs/welcome/integration-guides/cohere)                           | ✅       | ✅      |
+| <img src="../docs/images/anthropic.png" width=35>                                                                             | [Anthropic](https://portkey.ai/docs/welcome/integration-guides/anthropic)                     | ✅       | ✅      |
+| <img src="../docs/images/cohere.png" width=35>                                                                                | [Cohere](https://portkey.ai/docs/welcome/integration-guides/cohere)                           | ✅       | ✅      |
 | <img src="https://assets-global.website-files.com/64f6f2c0e3f4c5a91c1e823a/654693d569494912cfc0c0d4_favicon.svg" width=35> | [Together AI](https://portkey.ai/docs/welcome/integration-guides/together-ai)                 | ✅       | ✅      |
 | <img src="https://www.perplexity.ai/favicon.svg" width=35>                                                                 | [Perplexity](https://portkey.ai/docs/welcome/integration-guides/perplexity-ai)                | ✅       | ✅      |
 | <img src="https://docs.mistral.ai/img/favicon.ico" width=35>                                                               | [Mistral](https://portkey.ai/docs/welcome/integration-guides/mistral-ai)                      | ✅       | ✅      |
@@ -289,7 +289,7 @@ AIアプリを<ins>信頼性</ins>と<ins>将来の互換性</ins>を高め、�
 - [Discord](https://portkey.ai/community)でリアルタイムチャット
 - [Twitter](https://twitter.com/PortkeyAI)でフォロー
 - [LinkedIn](https://www.linkedin.com/company/portkey-ai/)で接続
-- [日本語のドキュメント](./.github/README.jp.md)を読む
+- [日本語のドキュメント](./README.jp.md)を読む
 <!-- - [YouTube](https://www.youtube.com/channel/UCZph50gLNXAh1DpmeX8sBdw)で訪問 -->
 <!-- - [Devコミュニティ](https://dev.to/portkeyai)に参加 -->
 <!-- - [Stack Overflow](https://stackoverflow.com/questions/tagged/portkey)で#portkeyタグの質問を閲覧 -->
