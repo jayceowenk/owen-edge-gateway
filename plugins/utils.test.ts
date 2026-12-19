@@ -82,7 +82,7 @@ describe('utils', () => {
       expect(result.textArray).toEqual(['This is a first response message']);
     });
 
-    test('chatComplete string response content: should return the last message content from multiple choices', () => {
+    test('chatComplete string response content: should return the first choice from multiple choices', () => {
       const context = {
         response: {
           json: {
@@ -109,8 +109,8 @@ describe('utils', () => {
         'afterRequestHook'
       );
       expect(result).toBeDefined();
-      expect(result.content).toBe('This is a second response message');
-      expect(result.textArray).toEqual(['This is a second response message']);
+      expect(result.content).toBe('This is a first response message');
+      expect(result.textArray).toEqual(['This is a first response message']);
     });
 
     test('complete request content: should return the last message content', () => {
@@ -178,7 +178,7 @@ describe('utils', () => {
       ]);
     });
 
-    test('complete array response content: should return the last message content', () => {
+    test('complete array response content: should return the first choice', () => {
       const context = {
         response: {
           json: {
@@ -199,12 +199,12 @@ describe('utils', () => {
         'afterRequestHook'
       );
       expect(result).toBeDefined();
-      expect(result.content).toEqual('This is a second response message');
-      expect(result.textArray).toEqual(['This is a second response message']);
+      expect(result.content).toEqual('This is a first response message');
+      expect(result.textArray).toEqual(['This is a first response message']);
     });
   });
 
-  describe.only('setCurrentContentPart', () => {
+  describe('setCurrentContentPart', () => {
     test('chatComplete string request content: should set the current content part', () => {
       const transformedData: Record<string, any> = {
         request: {

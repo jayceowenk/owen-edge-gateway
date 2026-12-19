@@ -5,6 +5,7 @@
  */
 
 import { Context, Hono } from 'hono';
+import { mountChat } from './wonderwork/chatRoute';
 import { prettyJSON } from 'hono/pretty-json';
 import { HTTPException } from 'hono/http-exception';
 import { compress } from 'hono/compress';
@@ -144,7 +145,7 @@ app.post(
  * POST route for '/v1/chat/completions'.
  * Handles requests by passing them to the chatCompletionsHandler.
  */
-app.post('/v1/chat/completions', requestValidator, chatCompletionsHandler);
+mountChat(app, requestValidator, chatCompletionsHandler);
 
 /**
  * POST route for '/v1/completions'.

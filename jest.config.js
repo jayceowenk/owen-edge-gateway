@@ -1,8 +1,10 @@
 /** @type {import('ts-jest').JestConfigWithTsJest} **/
 export default {
   testEnvironment: 'node',
+  transformIgnorePatterns: ['node_modules[\\\\/](?!jose[\\\\/])'],
   transform: {
-    '^.+.tsx?$': ['ts-jest', {}],
+    '^.+\\.js$': '<rootDir>/tests/unit/esm.cjs',
+    '^.+\\.tsx?$': ['ts-jest', {}],
   },
-  testTimeout: 30000, // Set default timeout to 30 seconds
+  testTimeout: 30000,
 };

@@ -4,6 +4,7 @@ on:
     types: [published]
 jobs:
   build:
+    if: github.repository == 'Portkey-AI/gateway'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

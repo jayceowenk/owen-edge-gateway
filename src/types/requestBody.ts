@@ -425,6 +425,7 @@ export interface Tool extends PromptCache {
  * @interface
  */
 export interface Params {
+  version?: number;
   model?: string;
   prompt?: string | string[];
   messages?: Message[];

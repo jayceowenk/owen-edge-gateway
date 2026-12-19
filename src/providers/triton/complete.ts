@@ -1,7 +1,9 @@
-import { generateInvalidProviderResponseError } from '../utils';
+import {
+  generateInvalidProviderResponseError,
+  generateErrorResponse,
+} from '../utils';
 import { CompletionResponse, ErrorResponse, ProviderConfig } from '../types';
 import { TRITON } from '../../globals';
-import { generateErrorResponse } from '../utils';
 
 export const TritonCompleteConfig: ProviderConfig = {
   prompt: {

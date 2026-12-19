@@ -1,0 +1,26 @@
+{
+  "commerce": {
+    "dailyUsd": 10,
+    "monthlyUsd": 200,
+    "rpm": 20,
+    "tiers": ["fast"]
+  },
+  "business": {
+    "dailyUsd": 50,
+    "monthlyUsd": 1000,
+    "rpm": 60,
+    "tiers": ["fast", "flagship"]
+  },
+  "growth": {
+    "dailyUsd": 250,
+    "monthlyUsd": 5000,
+    "rpm": 240,
+    "tiers": ["fast", "flagship"]
+  },
+  "enterprise": {
+    "dailyUsd": 2500,
+    "monthlyUsd": 50000,
+    "rpm": 1200,
+    "tiers": ["fast", "flagship"]
+  }
+}

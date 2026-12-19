@@ -147,3 +147,6 @@ plugins/**/creds.json
 plugins/**/.parameters.json
 src/handlers/tests/.creds.json
 .cursor/
+
+.charter/
+.dev.vars.*

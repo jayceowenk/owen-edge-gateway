@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "cookbook",
+    "node_modules",
+    "build",
+    "plugins/**/*.test.ts",
+    "tests/integration"
+  ]
+}

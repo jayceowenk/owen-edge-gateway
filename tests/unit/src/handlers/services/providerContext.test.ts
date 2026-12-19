@@ -4,7 +4,7 @@ import Providers from '../../../../../src/providers';
 import { ANTHROPIC, AZURE_OPEN_AI } from '../../../../../src/globals';
 
 // Mock the Providers object
-jest.mock('../../../providers', () => ({
+jest.mock('../../../../../src/providers', () => ({
   openai: {
     api: {
       headers: jest.fn(),
@@ -44,6 +44,7 @@ describe('ProviderContext', () => {
     }
 
     mockRequestContext = {
+      requestURL: 'https://gateway.example.com/v1/chat/completions',
       honoContext: {
         req: { url: 'https://gateway.example.com/v1/chat/completions' },
       },
@@ -123,6 +124,7 @@ describe('ProviderContext', () => {
       const result = await context.getBaseURL(mockRequestContext);
 
       expect(mockGetBaseURL).toHaveBeenCalledWith({
+        params: mockRequestContext.params,
         providerOptions: mockRequestContext.providerOption,
         fn: mockRequestContext.endpoint,
         c: mockRequestContext.honoContext,

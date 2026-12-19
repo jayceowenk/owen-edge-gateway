@@ -41,7 +41,8 @@ describe('PreRequestValidatorService', () => {
         mockRequestContext
       );
 
-      const result = await preRequestValidatorService.getResponse();
+      const { response: result } =
+        await preRequestValidatorService.getResponse();
 
       expect(result).toBeUndefined();
       expect(mockContext.get).toHaveBeenCalledWith('preRequestValidator');
@@ -50,9 +51,11 @@ describe('PreRequestValidatorService', () => {
     it('should call validator with correct parameters when validator exists', async () => {
       const mockValidator = jest
         .fn()
-        .mockResolvedValue(
-          new Response('{"error": "Validation failed"}', { status: 400 })
-        );
+        .mockResolvedValue({
+          response: new Response('{"error": "Validation failed"}', {
+            status: 400,
+          }),
+        });
       (mockContext.get as jest.Mock).mockReturnValue(mockValidator);
 
       preRequestValidatorService = new PreRequestValidatorService(
@@ -60,7 +63,8 @@ describe('PreRequestValidatorService', () => {
         mockRequestContext
       );
 
-      const result = await preRequestValidatorService.getResponse();
+      const { response: result } =
+        await preRequestValidatorService.getResponse();
 
       expect(mockValidator).toHaveBeenCalledWith(
         mockContext,
@@ -85,7 +89,9 @@ describe('PreRequestValidatorService', () => {
           headers: { 'content-type': 'application/json' },
         }
       );
-      const mockValidator = jest.fn().mockResolvedValue(errorResponse);
+      const mockValidator = jest
+        .fn()
+        .mockResolvedValue({ response: errorResponse });
       (mockContext.get as jest.Mock).mockReturnValue(mockValidator);
 
       preRequestValidatorService = new PreRequestValidatorService(
@@ -93,7 +99,8 @@ describe('PreRequestValidatorService', () => {
         mockRequestContext
       );
 
-      const result = await preRequestValidatorService.getResponse();
+      const { response: result } =
+        await preRequestValidatorService.getResponse();
 
       expect(result).toBe(errorResponse);
       expect(result!.status).toBe(429);
@@ -108,10 +115,11 @@ describe('PreRequestValidatorService', () => {
         mockRequestContext
       );
 
-      const result = await preRequestValidatorService.getResponse();
+      const { response: result } =
+        await preRequestValidatorService.getResponse();
 
       expect(mockValidator).toHaveBeenCalled();
-      expect(result).toBeNull();
+      expect(result).toBeUndefined();
     });
 
     it('should return undefined when validator passes (returns undefined)', async () => {
@@ -123,7 +131,8 @@ describe('PreRequestValidatorService', () => {
         mockRequestContext
       );
 
-      const result = await preRequestValidatorService.getResponse();
+      const { response: result } =
+        await preRequestValidatorService.getResponse();
 
       expect(mockValidator).toHaveBeenCalled();
       expect(result).toBeUndefined();
@@ -157,7 +166,9 @@ describe('PreRequestValidatorService', () => {
           resolve(new Response('{"status": "validated"}', { status: 200 }));
         }, 10);
       });
-      const mockValidator = jest.fn().mockReturnValue(delayedResponse);
+      const mockValidator = jest
+        .fn()
+        .mockReturnValue(delayedResponse.then((response) => ({ response })));
       (mockContext.get as jest.Mock).mockReturnValue(mockValidator);
 
       preRequestValidatorService = new PreRequestValidatorService(
@@ -165,7 +176,8 @@ describe('PreRequestValidatorService', () => {
         mockRequestContext
       );
 
-      const result = await preRequestValidatorService.getResponse();
+      const { response: result } =
+        await preRequestValidatorService.getResponse();
 
       expect(result).toBeInstanceOf(Response);
       expect(result!.status).toBe(200);
