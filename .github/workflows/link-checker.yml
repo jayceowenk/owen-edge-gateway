@@ -26,20 +26,20 @@ jobs:
       - name: Check repository links and images in every Markdown file
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress './**/*.md' './.github/**/*.md'
+          args: --root-dir ${{ github.workspace }} --offline --no-progress './**/*.md' './.github/**/*.md'
           fail: true
 
       - name: Check external references in Owen documentation
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --max-retries 2 README.md ARCHITECTURE.md FORK_DECISIONS.md VERIFICATION.md
+          args: --root-dir ${{ github.workspace }} --no-progress --max-retries 2 README.md ARCHITECTURE.md FORK_DECISIONS.md VERIFICATION.md
           fail: true
 
       - name: Audit external links in inherited Portkey documents
         if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress './cookbook/**/*.md' './docs/**/*.md' './.github/**/*.md' CLAUDE.md
+          args: --root-dir ${{ github.workspace }} --no-progress './cookbook/**/*.md' './docs/**/*.md' './.github/**/*.md' CLAUDE.md
           output: legacy-links.md
           fail: false
 
